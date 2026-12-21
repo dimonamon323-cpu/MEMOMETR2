@@ -3,411 +3,778 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Мемометр</title>
+<title>Мемометр — оцени мем по 6 критериям · до 90 баллов</title>
+<meta name="description" content="Мемометр — оцени мем по шести критериям: смех, длина, громкость, свежесть, актуальность и реакция при повторе. Максимум 90 баллов. Свежие, топ и свои мемы в реальном времени.">
+<meta name="keywords" content="мемометр, мемы, оценка мемов, топ мемов, смешные мемы">
+<meta name="theme-color" content="#070605">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🏆</text></svg>">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Мемометр — оцени мем до 90 баллов">
+<meta property="og:description" content="Шесть критериев, честный средний балл и топ мемов в реальном времени.">
+<meta property="og:locale" content="ru_RU">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="Мемометр">
+<meta name="twitter:description" content="Оцени мем по 6 критериям · максимум 90">
+<link rel="preconnect" href="https://www.gstatic.com" crossorigin>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Playfair+Display:ital,wght@0,500;0,700;0,800;0,900;1,500;1,700;1,900&display=swap" rel="stylesheet">
+<link rel="preconnect" href="https://images.unsplash.com" crossorigin>
 <style>
   * { box-sizing: border-box; margin: 0; padding: 0; }
   :root {
-    --bg: #0a0a0a;
-    --surface: rgba(20, 20, 20, 0.78);
-    --surface-2: rgba(30, 30, 30, 0.85);
-    --border: rgba(255, 255, 255, 0.08);
-    --border-hover: rgba(212, 175, 55, 0.35);
-    --text: #ededed;
-    --text-strong: #ffffff;
-    --muted: #8a8a8a;
+    --bg: #070605;
+    --surface: rgba(20, 17, 12, 0.72);
+    --surface-2: rgba(255, 255, 255, 0.035);
+    --border: rgba(238, 220, 170, 0.13);
+    --border-hover: rgba(212, 175, 55, 0.45);
+    --text: #e9e2d2;
+    --text-strong: #fffaf0;
+    --muted: #a79b84;
+    --muted-2: #7d7461;
     --gold: #d4af37;
-    --gold-soft: #e8c86a;
-    --gold-dim: rgba(212, 175, 55, 0.15);
-    --red: #f87171;
-    --green: #34d399;
+    --gold-soft: #f0d47c;
+    --gold-deep: #a9821f;
+    --gold-dim: rgba(212, 175, 55, 0.12);
+    --red: #f08787;
+    --green: #7dd8a8;
+    --radius: 24px;
+    --serif: "Playfair Display", "Times New Roman", Georgia, serif;
+    --sans: "Manrope", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    --focus: 0 0 0 3px rgba(212,175,55,0.28);
+    --shadow: 0 24px 70px rgba(0,0,0,0.55), 0 1px 0 rgba(255,244,200,0.06) inset;
   }
+  html { scroll-behavior: smooth; }
   html, body { height: 100%; }
   body {
-    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    font-family: var(--sans);
     color: var(--text);
     min-height: 100vh;
-    padding: 40px 20px;
+    padding: 0 22px 72px;
     -webkit-font-smoothing: antialiased;
-    line-height: 1.5;
+    line-height: 1.55;
     position: relative;
-    background: var(--bg);
+    background:
+      radial-gradient(1100px 520px at 50% -8%, rgba(212,175,55,0.16), transparent 60%),
+      radial-gradient(800px 500px at 92% 18%, rgba(212,175,55,0.05), transparent 60%),
+      linear-gradient(180deg, #0c0a07 0%, var(--bg) 42%, #050404 100%);
     overflow-x: hidden;
   }
   body::before {
     content: "";
-    position: fixed;
-    inset: -40px;
-    background-image: url("https://images.unsplash.com/photo-1518770660439-4636190af475?auto=format&fit=crop&w=1920&q=80");
-    background-size: cover;
-    background-position: center;
-    filter: blur(22px) brightness(0.32) saturate(0.6);
-    z-index: -2;
-    transform: scale(1.1);
+    position: fixed; inset: 0; z-index: -2; pointer-events: none;
+    background:
+      radial-gradient(700px 380px at 12% 20%, rgba(212,175,55,0.07), transparent 65%),
+      radial-gradient(700px 420px at 85% 70%, rgba(212,175,55,0.05), transparent 65%);
   }
   body::after {
     content: "";
-    position: fixed;
-    inset: 0;
-    background:
-      radial-gradient(ellipse at top, rgba(212,175,55,0.08), transparent 55%),
-      linear-gradient(180deg, rgba(0,0,0,0.55) 0%, rgba(0,0,0,0.85) 100%);
-    z-index: -1;
-    pointer-events: none;
+    position: fixed; inset: 0; z-index: 60; pointer-events: none; opacity: 0.5;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3CfeComponentTransfer%3E%3CfeFuncA type='linear' slope='0.05'/%3E%3C/feComponentTransfer%3E%3C/filter%3E%3Crect width='140' height='140' filter='url(%23n)'/%3E%3C/svg%3E");
   }
-  .container { max-width: 720px; margin: 0 auto; position: relative; }
-  header { margin-bottom: 24px; text-align: center; }
-  header h1 {
-    font-size: 30px;
-    font-weight: 700;
-    letter-spacing: -0.02em;
-    background: linear-gradient(180deg, #ffffff 0%, #d4af37 130%);
-    -webkit-background-clip: text;
-    background-clip: text;
-    -webkit-text-fill-color: transparent;
-    display: inline-block;
-  }
-  header p { color: var(--muted); font-size: 13px; margin-top: 6px; letter-spacing: 0.02em; }
+  ::selection { background: rgba(212,175,55,0.85); color: #171106; }
+  ::-webkit-scrollbar { width: 10px; }
+  ::-webkit-scrollbar-track { background: #0a0907; }
+  ::-webkit-scrollbar-thumb { background: #3a3120; border-radius: 8px; border: 2px solid #0a0907; }
+  ::-webkit-scrollbar-thumb:hover { background: var(--gold-deep); }
 
+  .ambient { position: fixed; inset: 0; z-index: -1; overflow: hidden; pointer-events: none; }
+  .orb { position: absolute; border-radius: 50%; filter: blur(10px); }
+  .orb-a { width: 520px; height: 520px; right: -180px; top: -160px; background: radial-gradient(circle, rgba(212,175,55,0.14), transparent 65%); }
+  .orb-b { width: 440px; height: 440px; left: -160px; bottom: 6%; background: radial-gradient(circle, rgba(212,175,55,0.08), transparent 65%); }
+  .watermark {
+    position: absolute; right: -2vw; top: 22vh;
+    font-family: var(--serif); font-size: 34vw; font-weight: 900; line-height: 1;
+    color: transparent; -webkit-text-stroke: 1px rgba(212,175,55,0.055);
+    transform: rotate(-6deg); user-select: none;
+  }
+  .hairline-top {
+    height: 1px; margin: 0 calc(50% - 50vw);
+    background: linear-gradient(90deg, transparent, rgba(212,175,55,0.55) 30%, rgba(243,210,122,0.8) 50%, rgba(212,175,55,0.55) 70%, transparent);
+  }
+
+  .container { max-width: 860px; margin: 0 auto; position: relative; }
+
+  /* ===== HERO ===== */
+  .hero { text-align: center; padding: 58px 0 8px; }
+  .eyebrow {
+    display: flex; align-items: center; justify-content: center; gap: 16px;
+    font-size: 10px; font-weight: 700; letter-spacing: 0.38em; text-transform: uppercase;
+    color: var(--gold-soft); margin-bottom: 20px;
+  }
+  .eyebrow::before, .eyebrow::after {
+    content: ""; height: 1px; width: min(120px, 22vw);
+    background: linear-gradient(90deg, transparent, rgba(212,175,55,0.55));
+  }
+  .eyebrow::after { background: linear-gradient(90deg, rgba(212,175,55,0.55), transparent); }
+  .hero h1 {
+    font-family: var(--serif);
+    font-size: clamp(54px, 10vw, 92px);
+    font-weight: 900; line-height: 0.98; letter-spacing: 0.01em;
+    background: linear-gradient(180deg, #fffdf4 0%, #f3e2ac 38%, #d4af37 68%, #96771f 88%, #e8c86a 115%);
+    -webkit-background-clip: text; background-clip: text;
+    -webkit-text-fill-color: transparent; color: transparent;
+    filter: drop-shadow(0 6px 26px rgba(212,175,55,0.18));
+  }
+  .hero h1 span { font-style: italic; font-weight: 700; }
+  .hero-sub {
+    color: var(--muted); font-size: 15px; line-height: 1.65;
+    max-width: 520px; margin: 18px auto 0; font-weight: 500;
+  }
+  .hero-sub b { color: var(--text-strong); font-weight: 700; }
+  .ornament { display: flex; align-items: center; justify-content: center; gap: 14px; margin: 24px auto 0; max-width: 340px; }
+  .ornament i { flex: 1; height: 1px; background: linear-gradient(90deg, transparent, rgba(212,175,55,0.5)); }
+  .ornament i:last-child { background: linear-gradient(90deg, rgba(212,175,55,0.5), transparent); }
+  .ornament b { color: var(--gold); font-size: 11px; text-shadow: 0 0 12px rgba(212,175,55,0.6); }
+
+  .stats {
+    display: grid; grid-template-columns: repeat(3, 1fr);
+    margin: 30px auto 34px; max-width: 620px;
+    background: linear-gradient(180deg, rgba(255,255,255,0.045), rgba(255,255,255,0.012));
+    border: 1px solid var(--border); border-radius: 18px;
+    box-shadow: var(--shadow);
+    backdrop-filter: blur(22px); -webkit-backdrop-filter: blur(22px);
+    overflow: hidden; position: relative;
+  }
+  .stats::before {
+    content: ""; position: absolute; top: 0; left: 10%; right: 10%; height: 1px;
+    background: linear-gradient(90deg, transparent, rgba(243,210,122,0.7), transparent);
+  }
+  .stat {
+    padding: 18px 10px 16px; text-align: center; position: relative;
+  }
+  .stat + .stat::before {
+    content: ""; position: absolute; left: 0; top: 22%; bottom: 22%; width: 1px;
+    background: linear-gradient(180deg, transparent, rgba(212,175,55,0.3), transparent);
+  }
+  .stat b {
+    display: block; font-family: var(--serif); font-size: 30px; font-weight: 800;
+    color: var(--gold-soft); line-height: 1.05; font-variant-numeric: tabular-nums;
+    text-shadow: 0 0 20px rgba(212,175,55,0.25);
+  }
+  .stat span {
+    display: block; margin-top: 7px; font-size: 9.5px; font-weight: 700;
+    letter-spacing: 0.22em; text-transform: uppercase; color: var(--muted);
+  }
+
+  /* ===== TABS ===== */
   .tabs {
-    display: flex; gap: 6px; margin-bottom: 20px;
-    background: var(--surface); border: 1px solid var(--border);
-    border-radius: 14px; padding: 6px;
-    backdrop-filter: blur(20px); -webkit-backdrop-filter: blur(20px);
+    display: flex; gap: 4px; margin-bottom: 26px;
+    background: rgba(12, 10, 7, 0.78); border: 1px solid var(--border);
+    border-radius: 999px; padding: 6px;
+    backdrop-filter: blur(24px); -webkit-backdrop-filter: blur(24px);
+    position: sticky; top: 14px; z-index: 30;
+    box-shadow: 0 16px 44px rgba(0,0,0,0.5), 0 1px 0 rgba(255,244,200,0.05) inset;
   }
   .tab {
-    flex: 1; padding: 11px 10px; border: none; background: transparent;
-    color: var(--muted); font-size: 13px; font-weight: 600; cursor: pointer;
-    border-radius: 10px; transition: all 0.2s; font-family: inherit;
-    display: flex; align-items: center; justify-content: center; gap: 6px;
+    flex: 1; padding: 12px 10px; border: none; background: transparent;
+    color: var(--muted); font-size: 12px; font-weight: 700; cursor: pointer;
+    border-radius: 999px; transition: all 0.25s ease; font-family: inherit;
+    display: flex; align-items: center; justify-content: center; gap: 8px;
+    letter-spacing: 0.06em; text-transform: uppercase; white-space: nowrap;
   }
-  .tab:hover { color: var(--text-strong); background: rgba(255,255,255,0.03); }
+  .tab:hover { color: var(--text-strong); background: rgba(255,255,255,0.04); }
   .tab.active {
-    background: var(--gold-dim); color: var(--gold-soft);
-    box-shadow: 0 0 0 1px var(--border-hover) inset;
+    background: linear-gradient(135deg, #f6e27a 0%, #d4af37 48%, #b08a24 100%);
+    color: #1c1403;
+    box-shadow: 0 8px 26px rgba(212,175,55,0.38), 0 1px 0 rgba(255,255,255,0.45) inset;
+  }
+  .tab-num {
+    font-family: var(--serif); font-style: italic; font-size: 12px; font-weight: 700;
+    color: inherit; opacity: 0.55; letter-spacing: 0;
   }
   .tab .badge {
-    font-size: 10px; padding: 2px 7px; border-radius: 10px;
+    font-size: 10px; padding: 2px 8px; border-radius: 999px;
     background: rgba(255,255,255,0.06); color: var(--muted);
-    font-weight: 700; min-width: 20px; text-align: center;
+    font-weight: 800; min-width: 22px; text-align: center; font-variant-numeric: tabular-nums;
   }
-  .tab.active .badge { background: rgba(212,175,55,0.2); color: var(--gold-soft); }
-
-  .tab-panel { display: none; }
-  .tab-panel.active { display: block; animation: fadeIn 0.2s ease; }
-  @keyframes fadeIn { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: translateY(0); } }
-
-  .card {
-    background: var(--surface); border: 1px solid var(--border);
-    border-radius: 18px; padding: 26px; margin-bottom: 20px;
-    backdrop-filter: blur(20px); -webkit-backdrop-filter: blur(20px);
-    box-shadow: 0 1px 0 rgba(255,255,255,0.05) inset, 0 20px 60px rgba(0,0,0,0.5);
+  .tab.active .badge { background: rgba(20, 14, 2, 0.18); color: #1c1403; }
+  button:focus-visible, a:focus-visible, input:focus-visible, textarea:focus-visible, select:focus-visible {
+    outline: none; box-shadow: var(--focus); border-color: var(--border-hover) !important;
   }
 
-  label {
-    display: block; font-size: 12px; font-weight: 600; color: var(--muted);
-    margin-bottom: 8px; text-transform: uppercase; letter-spacing: 0.08em;
+  .section-head {
+    display: flex; align-items: baseline; justify-content: space-between; gap: 16px;
+    margin: 6px 4px 16px;
   }
-  input[type="text"], input[type="url"], textarea {
-    width: 100%; padding: 12px 14px; border-radius: 10px;
-    border: 1px solid var(--border); background: rgba(0,0,0,0.35);
+  .section-head h2 {
+    font-family: var(--serif); font-size: 26px; font-weight: 700; color: var(--text-strong);
+    letter-spacing: 0.01em;
+  }
+  .section-head h2::after {
+    content: ""; display: block; width: 44px; height: 2px; margin-top: 8px;
+    background: linear-gradient(90deg, var(--gold), transparent);
+  }
+  .section-head span { font-size: 10px; font-weight: 700; letter-spacing: 0.18em; text-transform: uppercase; color: var(--muted-2); white-space: nowrap; }
+
+  .toolbar { display: flex; gap: 8px; margin-bottom: 16px; flex-wrap: wrap; }
+  .toolbar input[type="search"], .toolbar select {
+    flex: 1; min-width: 170px; padding: 13px 18px; border-radius: 999px;
+    border: 1px solid var(--border); background: rgba(0,0,0,0.42);
     color: var(--text-strong); font-size: 14px; font-family: inherit;
     transition: border-color 0.2s, box-shadow 0.2s;
   }
-  input::placeholder, textarea::placeholder { color: #555; }
+  .toolbar select { flex: 0 0 auto; cursor: pointer; }
+  .toolbar input::placeholder { color: #6f6650; }
+  .toolbar input:focus, .toolbar select:focus {
+    outline: none; border-color: var(--border-hover); box-shadow: 0 0 0 3px rgba(212,175,55,0.12);
+  }
+  .toolbar select option { background: #14110b; color: var(--text-strong); }
+
+  .tab-panel { display: none; }
+  .tab-panel.active { display: block; animation: fadeIn 0.3s ease; }
+  @keyframes fadeIn { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: translateY(0); } }
+
+  .card {
+    background: linear-gradient(180deg, rgba(255,255,255,0.045), rgba(255,255,255,0.014));
+    border: 1px solid var(--border);
+    border-radius: var(--radius); padding: 34px; margin-bottom: 20px;
+    backdrop-filter: blur(24px); -webkit-backdrop-filter: blur(24px);
+    box-shadow: var(--shadow); position: relative; overflow: hidden;
+  }
+  .card::before {
+    content: ""; position: absolute; top: 0; left: 8%; right: 8%; height: 1px;
+    background: linear-gradient(90deg, transparent, rgba(243,210,122,0.65), transparent);
+  }
+  .form-head { text-align: center; margin-bottom: 28px; }
+  .form-eyebrow {
+    font-size: 10px; font-weight: 700; letter-spacing: 0.34em; text-transform: uppercase; color: var(--gold-soft);
+  }
+  .form-head h2 { font-family: var(--serif); font-size: 32px; font-weight: 700; color: var(--text-strong); margin-top: 10px; }
+  .form-head p { color: var(--muted); font-size: 13px; margin-top: 8px; }
+
+  label.field-label {
+    display: block; font-size: 10.5px; font-weight: 700; color: var(--gold-soft);
+    margin-bottom: 9px; text-transform: uppercase; letter-spacing: 0.16em;
+  }
+  input[type="text"], input[type="url"], textarea {
+    width: 100%; padding: 14px 16px; border-radius: 14px;
+    border: 1px solid var(--border); background: rgba(0,0,0,0.42);
+    color: var(--text-strong); font-size: 14.5px; font-family: inherit;
+    transition: border-color 0.2s, box-shadow 0.2s;
+  }
+  input::placeholder, textarea::placeholder { color: #665d49; }
   input:focus, textarea:focus {
     outline: none; border-color: var(--border-hover);
-    box-shadow: 0 0 0 3px rgba(212,175,55,0.1);
+    box-shadow: 0 0 0 3px rgba(212,175,55,0.13);
   }
-  textarea { resize: vertical; min-height: 70px; }
+  textarea { resize: vertical; min-height: 80px; }
 
-  .field { margin-bottom: 18px; }
-  .field:last-child { margin-bottom: 0; }
-  .char-count { font-size: 11px; color: var(--muted); text-align: right; margin-top: 4px; font-variant-numeric: tabular-nums; }
+  .field { margin-bottom: 20px; }
+  .hint { font-size: 11.5px; color: var(--muted-2); margin-top: 7px; }
+  .char-count { font-size: 11px; color: var(--muted-2); text-align: right; margin-top: 5px; font-variant-numeric: tabular-nums; }
 
   input[type="file"] { display: none; }
   .file-btn {
-    display: inline-flex; align-items: center; gap: 8px; padding: 10px 16px;
-    background: rgba(255,255,255,0.04); border: 1px solid var(--border);
-    border-radius: 10px; color: var(--text-strong); font-size: 13px;
-    font-weight: 500; cursor: pointer; transition: all 0.2s;
+    display: inline-flex; align-items: center; gap: 9px; padding: 12px 20px;
+    background: rgba(212,175,55,0.05); border: 1px dashed rgba(212,175,55,0.4);
+    border-radius: 999px; color: var(--gold-soft); font-size: 12px;
+    font-weight: 700; cursor: pointer; transition: all 0.2s; letter-spacing: 0.05em; text-transform: uppercase;
   }
-  .file-btn:hover { background: var(--gold-dim); border-color: var(--border-hover); color: var(--gold-soft); }
+  .file-btn:hover { background: var(--gold-dim); border-color: var(--gold); color: #ffe9a8; }
 
   .preview {
-    max-width: 100%; max-height: 260px; margin-top: 12px;
-    border-radius: 10px; display: none; border: 1px solid var(--border);
+    max-width: 100%; max-height: 300px; margin-top: 14px;
+    border-radius: 16px; display: none; border: 1px solid var(--border-hover);
+    box-shadow: 0 16px 44px rgba(0,0,0,0.5);
   }
 
   .criteria-header {
     display: flex; justify-content: space-between; align-items: baseline;
-    margin-bottom: 16px; padding-top: 22px; border-top: 1px solid var(--border); margin-top: 22px;
+    margin-bottom: 18px; padding-top: 28px; border-top: 1px solid var(--border); margin-top: 28px;
   }
-  .criteria-header h2 { font-size: 15px; font-weight: 600; color: var(--text-strong); }
-  .criteria-header span { font-size: 11px; color: var(--gold-soft); letter-spacing: 0.06em; text-transform: uppercase; }
+  .criteria-header h2 { font-family: var(--serif); font-size: 22px; font-weight: 700; color: var(--text-strong); }
+  .criteria-header span { font-size: 10px; font-weight: 700; color: var(--gold-soft); letter-spacing: 0.18em; text-transform: uppercase; }
 
-  .criterion { padding: 15px 0; border-bottom: 1px solid var(--border); }
-  .criterion:last-child { border-bottom: none; }
-  .criterion-top { display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px; }
-  .criterion-name { font-size: 14px; font-weight: 500; color: var(--text-strong); }
+  .criterion {
+    padding: 17px 18px; margin-bottom: 10px;
+    background: rgba(255,255,255,0.022);
+    border: 1px solid rgba(238,220,170,0.09); border-radius: 16px;
+    transition: border-color 0.2s, background 0.2s;
+  }
+  .criterion:focus-within { border-color: rgba(212,175,55,0.4); background: rgba(212,175,55,0.045); }
+  .criterion-top { display: flex; align-items: center; gap: 14px; margin-bottom: 14px; }
+  .crit-num {
+    font-family: var(--serif); font-style: italic; font-size: 17px; font-weight: 700;
+    color: rgba(212,175,55,0.55); width: 26px; text-align: center; flex-shrink: 0;
+  }
+  .crit-text { flex: 1; min-width: 0; }
+  .criterion-name { font-size: 14.5px; font-weight: 700; color: var(--text-strong); letter-spacing: 0.01em; }
   .criterion-desc { font-size: 12px; color: var(--muted); margin-top: 2px; }
-  .criterion-val { font-size: 16px; font-weight: 700; color: var(--gold-soft); min-width: 34px; text-align: right; font-variant-numeric: tabular-nums; }
+  .criterion-val {
+    font-family: var(--serif); font-size: 20px; font-weight: 800; color: var(--gold-soft);
+    width: 46px; height: 46px; flex-shrink: 0;
+    display: flex; align-items: center; justify-content: center;
+    border: 1px solid rgba(212,175,55,0.45); border-radius: 50%;
+    background: radial-gradient(circle at 35% 30%, rgba(243,210,122,0.22), rgba(212,175,55,0.05) 70%);
+    box-shadow: 0 0 18px rgba(212,175,55,0.14), inset 0 1px 0 rgba(255,244,200,0.2);
+    font-variant-numeric: tabular-nums; line-height: 1;
+  }
 
   input[type="range"] {
-    -webkit-appearance: none; appearance: none; width: 100%; height: 4px;
-    border-radius: 2px; background: rgba(255,255,255,0.08); outline: none; cursor: pointer;
+    --p: 0%;
+    -webkit-appearance: none; appearance: none; width: 100%; height: 6px;
+    border-radius: 999px; outline: none; cursor: pointer;
+    background: linear-gradient(90deg, var(--gold-deep), var(--gold), var(--gold-soft) var(--p), rgba(255,255,255,0.09) var(--p));
+    box-shadow: inset 0 1px 2px rgba(0,0,0,0.6);
   }
   input[type="range"]::-webkit-slider-thumb {
-    -webkit-appearance: none; appearance: none; width: 16px; height: 16px;
-    border-radius: 50%; background: #ffffff; border: 2px solid var(--gold);
-    box-shadow: 0 0 10px rgba(212,175,55,0.5); cursor: pointer;
-    transition: transform 0.15s, box-shadow 0.15s;
+    -webkit-appearance: none; appearance: none; width: 23px; height: 23px;
+    border-radius: 50%;
+    background: radial-gradient(circle at 35% 30%, #fff6d8, #e8c86a 55%, #a9821f);
+    border: 1px solid rgba(0,0,0,0.55);
+    box-shadow: 0 2px 10px rgba(0,0,0,0.55), 0 0 14px rgba(212,175,55,0.45), inset 0 1px 1px rgba(255,255,255,0.7);
+    cursor: grab; transition: transform 0.15s ease, box-shadow 0.15s ease;
   }
-  input[type="range"]::-webkit-slider-thumb:hover {
-    transform: scale(1.15); box-shadow: 0 0 16px rgba(212,175,55,0.9);
-  }
+  input[type="range"]::-webkit-slider-thumb:hover { transform: scale(1.18); box-shadow: 0 2px 14px rgba(0,0,0,0.55), 0 0 22px rgba(212,175,55,0.75); }
+  input[type="range"]:active::-webkit-slider-thumb { cursor: grabbing; transform: scale(1.1); }
   input[type="range"]::-moz-range-thumb {
-    width: 16px; height: 16px; border-radius: 50%; background: #ffffff;
-    border: 2px solid var(--gold); box-shadow: 0 0 10px rgba(212,175,55,0.5); cursor: pointer;
+    width: 21px; height: 21px; border-radius: 50%;
+    background: radial-gradient(circle at 35% 30%, #fff6d8, #e8c86a 55%, #a9821f);
+    border: 1px solid rgba(0,0,0,0.55);
+    box-shadow: 0 2px 10px rgba(0,0,0,0.55), 0 0 14px rgba(212,175,55,0.45); cursor: grab;
   }
+  input[type="range"]::-moz-range-track { height: 6px; border-radius: 999px; background: rgba(255,255,255,0.09); }
+  input[type="range"]::-moz-range-progress { height: 6px; border-radius: 999px; background: linear-gradient(90deg, var(--gold-deep), var(--gold-soft)); }
 
   .total-box {
-    margin-top: 24px; padding: 22px;
-    background: linear-gradient(180deg, rgba(212,175,55,0.06), rgba(212,175,55,0.02));
-    border: 1px solid var(--border-hover); border-radius: 14px;
+    margin-top: 26px; padding: 30px 22px 26px;
+    background:
+      radial-gradient(420px 150px at 50% 0%, rgba(212,175,55,0.14), transparent 70%),
+      linear-gradient(180deg, rgba(212,175,55,0.05), rgba(212,175,55,0.015));
+    border: 1px solid rgba(212,175,55,0.38); border-radius: 20px;
     text-align: center; position: relative; overflow: hidden;
   }
   .total-box::before {
     content: ""; position: absolute; top: 0; left: 0; right: 0; height: 1px;
-    background: linear-gradient(90deg, transparent, var(--gold), transparent); opacity: 0.5;
+    background: linear-gradient(90deg, transparent, var(--gold-soft), transparent);
   }
   .total-score {
-    font-size: 46px; font-weight: 800; letter-spacing: -0.03em;
-    font-variant-numeric: tabular-nums; color: var(--text-strong);
-    text-shadow: 0 0 24px rgba(212,175,55,0.25); line-height: 1;
+    font-family: var(--serif); font-size: 74px; font-weight: 900;
+    letter-spacing: -0.02em; font-variant-numeric: tabular-nums;
+    color: var(--text-strong); line-height: 1;
+    text-shadow: 0 0 34px rgba(212,175,55,0.35);
   }
-  .total-score small { font-size: 18px; color: var(--gold-soft); font-weight: 500; margin-left: 4px; }
+  .total-score small { font-size: 24px; color: var(--gold-soft); font-weight: 700; margin-left: 6px; font-style: italic; }
   .total-rank {
-    font-size: 13px; color: var(--gold-soft); margin-top: 8px;
-    letter-spacing: 0.1em; text-transform: uppercase; font-weight: 600;
+    font-size: 11px; color: var(--gold-soft); margin-top: 12px;
+    letter-spacing: 0.3em; text-transform: uppercase; font-weight: 800;
   }
 
   .btn {
-    width: 100%; padding: 15px; border: none; border-radius: 12px;
-    background: linear-gradient(180deg, #ffffff, #e8e8e8); color: #0a0a0a;
-    font-size: 14px; font-weight: 700; cursor: pointer; transition: all 0.2s;
-    margin-top: 20px; font-family: inherit; letter-spacing: 0.02em;
-    box-shadow: 0 4px 20px rgba(255,255,255,0.08);
+    width: 100%; padding: 17px 22px; border: none; border-radius: 999px;
+    background: linear-gradient(135deg, #f6e27a 0%, #d4af37 48%, #a9821f 100%);
+    color: #1c1403;
+    font-size: 12px; font-weight: 800; cursor: pointer; transition: all 0.22s ease;
+    margin-top: 18px; font-family: inherit; letter-spacing: 0.16em; text-transform: uppercase;
+    box-shadow: 0 10px 32px rgba(212,175,55,0.3), inset 0 1px 0 rgba(255,255,255,0.5);
   }
   .btn:hover {
-    background: linear-gradient(180deg, #ffffff, #d4af37);
-    box-shadow: 0 6px 28px rgba(212,175,55,0.35); transform: translateY(-1px);
+    transform: translateY(-2px);
+    box-shadow: 0 16px 42px rgba(212,175,55,0.5), inset 0 1px 0 rgba(255,255,255,0.6);
+    filter: brightness(1.07);
   }
   .btn:active { transform: translateY(0); }
-  .btn:disabled { opacity: 0.6; cursor: not-allowed; }
+  .btn:disabled { opacity: 0.55; cursor: not-allowed; transform: none; filter: grayscale(0.3); }
+  .btn.secondary {
+    background: transparent; color: var(--gold-soft);
+    border: 1px solid rgba(212,175,55,0.4); box-shadow: none;
+  }
+  .btn.secondary:hover { background: var(--gold-dim); border-color: var(--gold); color: #ffe9a8; filter: none; }
+  .btn.danger {
+    background: rgba(240,135,135,0.1); color: var(--red);
+    border: 1px solid rgba(240,135,135,0.4); box-shadow: none;
+  }
+  .btn.danger:hover { background: rgba(240,135,135,0.18); filter: none; }
 
+  /* ===== MEM ITEMS ===== */
   .mem-item {
-    display: flex; gap: 14px; padding: 14px; background: var(--surface);
-    border: 1px solid var(--border); border-radius: 12px; margin-bottom: 10px;
-    align-items: flex-start; transition: border-color 0.2s;
-    backdrop-filter: blur(20px); -webkit-backdrop-filter: blur(20px);
+    display: flex; gap: 18px; padding: 20px; margin-bottom: 14px;
+    background: linear-gradient(180deg, rgba(255,255,255,0.042), rgba(255,255,255,0.014));
+    border: 1px solid var(--border); border-radius: 22px;
+    align-items: flex-start; position: relative;
+    backdrop-filter: blur(22px); -webkit-backdrop-filter: blur(22px);
+    box-shadow: 0 14px 44px rgba(0,0,0,0.42);
+    transition: transform 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease;
+    animation: fadeIn 0.35s ease;
   }
-  .mem-item:hover { border-color: var(--border-hover); }
+  .mem-item:hover {
+    border-color: rgba(212,175,55,0.42); transform: translateY(-3px);
+    box-shadow: 0 22px 56px rgba(0,0,0,0.55), 0 0 0 1px rgba(212,175,55,0.08);
+  }
   .mem-item img {
-    width: 64px; height: 64px; border-radius: 8px; object-fit: cover;
-    flex-shrink: 0; background: var(--surface-2); border: 1px solid var(--border);
+    width: 96px; height: 96px; border-radius: 16px; object-fit: cover;
+    flex-shrink: 0; background: var(--surface-2);
+    border: 1px solid rgba(212,175,55,0.28);
+    box-shadow: 0 10px 28px rgba(0,0,0,0.45);
   }
+  .mem-place {
+    align-self: stretch; width: 46px; flex-shrink: 0;
+    display: flex; align-items: center; justify-content: center;
+    font-family: var(--serif); font-size: 27px; font-weight: 900; font-style: italic;
+    color: #6d6350; border-right: 1px solid rgba(212,175,55,0.16);
+    padding-right: 4px; font-variant-numeric: tabular-nums;
+  }
+  .mem-place.p1 { color: var(--gold-soft); text-shadow: 0 0 18px rgba(212,175,55,0.55); }
+  .mem-place.p2 { color: #e6e2d4; }
+  .mem-place.p3 { color: #d99a5b; }
   .mem-info { flex: 1; min-width: 0; }
   .mem-title {
-    font-size: 15px; font-weight: 600; margin-bottom: 6px;
-    word-break: break-word; color: var(--text-strong); line-height: 1.3;
+    font-family: var(--serif); font-size: 21px; font-weight: 700; margin-bottom: 8px;
+    word-break: break-word; color: var(--text-strong); line-height: 1.25; letter-spacing: 0.005em;
   }
-  .mem-title a { color: var(--gold-soft); text-decoration: none; font-size: 12px; margin-left: 6px; font-weight: 400; }
+  .mem-title a {
+    font-family: var(--sans); color: var(--gold-soft); text-decoration: none; font-size: 11px;
+    margin-left: 8px; font-weight: 700; letter-spacing: 0.04em; white-space: nowrap;
+  }
   .mem-title a:hover { text-decoration: underline; }
   .mem-review {
-    font-size: 13px; color: var(--text); line-height: 1.55; margin-bottom: 8px;
-    padding: 9px 12px; background: rgba(255,255,255,0.025);
-    border-left: 2px solid var(--gold); border-radius: 4px;
-    white-space: pre-wrap; word-break: break-word; opacity: 0.92;
+    font-size: 13.5px; color: var(--text); line-height: 1.6; margin-bottom: 10px;
+    padding: 11px 14px; background: rgba(212,175,55,0.045);
+    border-left: 2px solid var(--gold); border-radius: 0 12px 12px 0;
+    white-space: pre-wrap; word-break: break-word; opacity: 0.94; font-style: italic;
   }
-  .mem-date { font-size: 11px; color: #525252; }
-  .mem-score { text-align: right; flex-shrink: 0; min-width: 86px; }
+  .mem-date { font-size: 10px; color: var(--muted-2); letter-spacing: 0.08em; text-transform: uppercase; font-weight: 600; }
+  .mem-score { text-align: right; flex-shrink: 0; min-width: 92px; padding-top: 2px; }
   .mem-score-num {
-    font-size: 24px; font-weight: 800; font-variant-numeric: tabular-nums;
-    color: var(--gold-soft); line-height: 1; text-shadow: 0 0 16px rgba(212,175,55,0.3);
+    font-family: var(--serif); font-size: 38px; font-weight: 900; font-variant-numeric: tabular-nums;
+    line-height: 1; color: var(--gold-soft);
+    text-shadow: 0 0 22px rgba(212,175,55,0.35);
   }
   .mem-score-rank {
-    font-size: 10px; color: var(--muted); margin-top: 5px;
-    white-space: nowrap; text-transform: uppercase; letter-spacing: 0.05em;
+    font-size: 9.5px; color: var(--muted); margin-top: 7px;
+    white-space: nowrap; text-transform: uppercase; letter-spacing: 0.14em; font-weight: 700;
   }
-  .mem-score-votes { font-size: 10px; color: var(--muted); margin-top: 3px; }
+  .mem-score-votes { font-size: 10.5px; color: var(--muted); margin-top: 4px; }
+  .bayes { font-size: 10px; color: var(--muted-2); margin-top: 3px; font-style: italic; }
 
   .delete-btn {
     background: transparent; border: 1px solid var(--border); color: var(--muted);
-    width: 28px; height: 28px; border-radius: 8px; cursor: pointer; font-size: 13px;
+    width: 32px; height: 32px; border-radius: 50%; cursor: pointer; font-size: 13px;
     display: flex; align-items: center; justify-content: center; flex-shrink: 0;
     transition: all 0.2s;
   }
-  .delete-btn:hover { border-color: var(--red); color: var(--red); background: rgba(248,113,113,0.08); }
+  .delete-btn:hover { border-color: var(--red); color: var(--red); background: rgba(240,135,135,0.08); transform: rotate(90deg); }
 
-  .mem-actions { display: flex; gap: 8px; margin-top: 10px; flex-wrap: wrap; }
+  .mem-actions { display: flex; gap: 8px; margin-top: 12px; flex-wrap: wrap; }
   .mini-btn {
-    font-size: 11px; padding: 6px 12px; border-radius: 8px;
-    border: 1px solid var(--border); background: rgba(255,255,255,0.03);
-    color: var(--text); cursor: pointer; font-family: inherit; font-weight: 600;
-    transition: all 0.2s; letter-spacing: 0.02em;
+    font-size: 10px; padding: 8px 15px; border-radius: 999px;
+    border: 1px solid rgba(212,175,55,0.28); background: rgba(212,175,55,0.04);
+    color: var(--text); cursor: pointer; font-family: inherit; font-weight: 800;
+    transition: all 0.2s; letter-spacing: 0.1em; text-transform: uppercase;
   }
-  .mini-btn:hover { border-color: var(--border-hover); background: var(--gold-dim); color: var(--gold-soft); }
-  .mini-btn.voted { color: var(--green); border-color: rgba(52,211,153,0.3); cursor: default; }
-  .mini-btn.voted:hover { background: rgba(255,255,255,0.03); color: var(--green); }
+  .mini-btn:hover { border-color: var(--gold); background: var(--gold-dim); color: #ffe9a8; transform: translateY(-1px); }
+  .mini-btn.voted { color: var(--green); border-color: rgba(125,216,168,0.4); background: rgba(125,216,168,0.06); }
+  .mini-btn.voted:hover { background: rgba(125,216,168,0.1); color: var(--green); }
 
   .votes-list {
-    display: none; margin-top: 10px; padding: 10px 12px;
-    background: rgba(0,0,0,0.3); border: 1px solid var(--border);
-    border-radius: 8px; font-size: 12px;
+    display: none; margin-top: 12px; padding: 14px 16px;
+    background: rgba(0,0,0,0.38); border: 1px solid var(--border);
+    border-radius: 16px; font-size: 12px;
   }
-  .votes-list.open { display: block; }
+  .votes-list.open { display: block; animation: fadeIn 0.25s ease; }
   .vote-row {
     display: flex; justify-content: space-between; align-items: center;
-    padding: 6px 0; border-bottom: 1px solid rgba(255,255,255,0.04);
+    padding: 7px 0; border-bottom: 1px solid rgba(255,255,255,0.04);
   }
   .vote-row:last-child { border-bottom: none; }
   .vote-user { color: var(--muted); font-size: 11px; font-family: ui-monospace, monospace; }
-  .vote-score { font-weight: 700; color: var(--gold-soft); font-variant-numeric: tabular-nums; }
-  .vote-score small { color: var(--muted); font-weight: 400; font-size: 10px; margin-left: 4px; }
-  .vote-you { color: var(--green); font-size: 10px; margin-left: 6px; font-family: inherit; }
+  .vote-score { font-weight: 800; color: var(--gold-soft); font-variant-numeric: tabular-nums; font-family: var(--serif); font-size: 15px; }
+  .vote-score small { color: var(--muted); font-weight: 400; font-size: 10px; margin-left: 4px; font-family: var(--sans); }
+  .vote-you { color: var(--green); font-size: 10px; margin-left: 6px; font-family: inherit; text-transform: uppercase; letter-spacing: 0.08em; font-weight: 700; }
   .votes-empty { color: var(--muted); font-size: 12px; text-align: center; padding: 8px; }
+  .crit-bars { margin-top: 12px; padding-top: 12px; border-top: 1px solid rgba(212,175,55,0.14); }
+  .crit-bar-row { display: flex; align-items: center; gap: 10px; font-size: 11px; color: var(--muted); padding: 4px 0; }
+  .crit-bar-row span:first-child { width: 124px; flex-shrink: 0; }
+  .crit-bar-track { flex: 1; height: 5px; background: rgba(255,255,255,0.07); border-radius: 999px; overflow: hidden; }
+  .crit-bar-fill { height: 100%; background: linear-gradient(90deg, var(--gold-deep), var(--gold), var(--gold-soft)); border-radius: 999px; box-shadow: 0 0 8px rgba(212,175,55,0.4); }
+  .crit-bar-row b { color: var(--gold-soft); min-width: 30px; text-align: right; font-variant-numeric: tabular-nums; }
 
+  /* ===== MODALS ===== */
   .modal-backdrop {
-    display: none; position: fixed; inset: 0; background: rgba(0,0,0,0.75);
-    backdrop-filter: blur(6px); -webkit-backdrop-filter: blur(6px);
+    display: none; position: fixed; inset: 0; background: rgba(3, 2, 1, 0.82);
+    backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px);
     z-index: 100; align-items: center; justify-content: center; padding: 20px;
   }
   .modal-backdrop.open { display: flex; }
   .modal {
-    background: #141414; border: 1px solid var(--border-hover); border-radius: 18px;
-    padding: 24px; width: 100%; max-width: 560px; max-height: 90vh; overflow-y: auto;
-    box-shadow: 0 40px 100px rgba(0,0,0,0.8); position: relative;
-    animation: slideUp 0.2s ease;
+    background: linear-gradient(180deg, #17130c, #100e09);
+    border: 1px solid rgba(212,175,55,0.4); border-radius: 28px;
+    padding: 32px; width: 100%; max-width: 580px; max-height: 90vh; overflow-y: auto;
+    box-shadow: 0 50px 120px rgba(0,0,0,0.85), 0 0 60px rgba(212,175,55,0.08);
+    position: relative; animation: slideUp 0.28s cubic-bezier(0.22, 1, 0.36, 1);
   }
-  @keyframes slideUp { from { opacity: 0; transform: translateY(20px); } to { opacity: 1; transform: translateY(0); } }
-  .modal h2 { font-size: 18px; margin-bottom: 4px; color: var(--text-strong); padding-right: 30px; }
-  .modal-sub { font-size: 12px; color: var(--muted); margin-bottom: 18px; word-break: break-word; }
+  .modal::before {
+    content: ""; position: absolute; top: 0; left: 10%; right: 10%; height: 1px;
+    background: linear-gradient(90deg, transparent, rgba(243,210,122,0.8), transparent);
+  }
+  @keyframes slideUp { from { opacity: 0; transform: translateY(24px) scale(0.98); } to { opacity: 1; transform: translateY(0) scale(1); } }
+  .modal h2 { font-family: var(--serif); font-size: 25px; font-weight: 700; margin-bottom: 6px; color: var(--text-strong); padding-right: 34px; }
+  .modal-sub { font-size: 13px; color: var(--muted); margin-bottom: 20px; word-break: break-word; font-style: italic; }
   .modal-close {
-    position: absolute; top: 14px; right: 14px; background: transparent; border: none;
-    color: var(--muted); font-size: 24px; cursor: pointer; line-height: 1;
-    padding: 4px 10px; border-radius: 6px; transition: all 0.2s;
+    position: absolute; top: 16px; right: 16px; background: transparent; border: 1px solid var(--border);
+    color: var(--muted); font-size: 20px; cursor: pointer; line-height: 1;
+    width: 36px; height: 36px; border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    transition: all 0.2s;
   }
-  .modal-close:hover { color: var(--text-strong); background: rgba(255,255,255,0.05); }
+  .modal-close:hover { color: var(--gold-soft); border-color: var(--border-hover); transform: rotate(90deg); }
+  .modal-actions { display: flex; gap: 10px; margin-top: 22px; }
+  .modal-actions .btn { margin-top: 0; }
 
   .empty {
-    text-align: center; padding: 60px 20px; color: var(--muted); font-size: 14px;
-    background: var(--surface); border: 1px solid var(--border); border-radius: 18px;
+    text-align: center; padding: 70px 24px; color: var(--muted); font-size: 14px;
+    background: linear-gradient(180deg, rgba(255,255,255,0.035), rgba(255,255,255,0.012));
+    border: 1px dashed rgba(212,175,55,0.32); border-radius: var(--radius);
     backdrop-filter: blur(20px); -webkit-backdrop-filter: blur(20px);
+    font-family: var(--serif); font-style: italic; font-size: 16px;
   }
-  .empty-icon { font-size: 42px; margin-bottom: 12px; opacity: 0.4; }
+  .empty-icon { font-size: 40px; margin-bottom: 14px; opacity: 0.85; filter: drop-shadow(0 0 16px rgba(212,175,55,0.35)); }
+  .empty .btn { max-width: 260px; margin: 18px auto 0; font-family: var(--sans); font-style: normal; }
 
-  @media (max-width: 500px) {
-    body { padding: 20px 12px; }
-    .card { padding: 18px; }
-    .total-score { font-size: 36px; }
-    header h1 { font-size: 24px; }
-    .tab { font-size: 12px; padding: 10px 6px; }
+  .skeleton {
+    height: 128px; border-radius: 22px; margin-bottom: 14px;
+    background: linear-gradient(90deg, rgba(255,255,255,0.03) 25%, rgba(212,175,55,0.08) 50%, rgba(255,255,255,0.03) 75%);
+    background-size: 200% 100%; animation: shimmer 1.5s infinite;
+    border: 1px solid var(--border);
+  }
+  @keyframes shimmer { from { background-position: 200% 0; } to { background-position: -200% 0; } }
+
+  .load-more { text-align: center; margin: 20px 0 8px; }
+  .load-more .btn { max-width: 300px; margin: 0 auto; }
+  .load-more-note { font-size: 11px; color: var(--muted-2); margin-top: 10px; letter-spacing: 0.06em; }
+
+  .toast-wrap {
+    position: fixed; bottom: 24px; left: 50%; transform: translateX(-50%);
+    z-index: 200; display: flex; flex-direction: column; gap: 8px; align-items: center;
+    width: min(92vw, 440px); pointer-events: none;
+  }
+  .toast {
+    background: linear-gradient(180deg, #1d190f, #131009);
+    border: 1px solid rgba(212,175,55,0.5); color: var(--text-strong);
+    padding: 14px 20px; border-radius: 999px; font-size: 13px; text-align: center; font-weight: 600;
+    box-shadow: 0 18px 50px rgba(0,0,0,0.65), 0 0 24px rgba(212,175,55,0.12);
+    animation: slideUp 0.25s ease; max-width: 100%;
+  }
+  .toast.error { border-color: rgba(240,135,135,0.6); }
+  .toast.success { border-color: rgba(125,216,168,0.55); }
+
+  footer {
+    text-align: center; color: var(--muted-2); font-size: 10px; margin-top: 48px;
+    letter-spacing: 0.28em; text-transform: uppercase; font-weight: 700;
+  }
+  footer .foot-orn { display: block; color: var(--gold); font-size: 12px; margin-bottom: 14px; letter-spacing: 0; text-shadow: 0 0 12px rgba(212,175,55,0.5); }
+
+  @media (max-width: 560px) {
+    body { padding: 0 14px 52px; }
+    .hero { padding-top: 40px; }
+    .eyebrow { letter-spacing: 0.24em; font-size: 9px; }
+    .card { padding: 24px 18px; }
+    .total-score { font-size: 56px; }
+    .tab { font-size: 10.5px; padding: 11px 5px; gap: 5px; letter-spacing: 0.03em; }
     .tab .badge { display: none; }
+    .tab-num { display: none; }
+    .mem-item { flex-wrap: wrap; gap: 12px; padding: 16px; }
+    .mem-item img { width: 72px; height: 72px; }
+    .mem-place { display: none; }
+    .mem-score { min-width: 70px; }
+    .mem-score-num { font-size: 30px; }
+    .crit-bar-row span:first-child { width: 96px; }
+    .section-head h2 { font-size: 22px; }
+    .section-head span { display: none; }
+    .stat b { font-size: 23px; }
+    .stat span { font-size: 8.5px; letter-spacing: 0.14em; }
+    .watermark { font-size: 52vw; top: 30vh; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; }
+    html { scroll-behavior: auto; }
   }
 </style>
 </head>
 <body>
+<div class="ambient" aria-hidden="true">
+  <div class="orb orb-a"></div>
+  <div class="orb orb-b"></div>
+  <div class="watermark">90</div>
+</div>
+<div class="hairline-top" aria-hidden="true"></div>
 <div class="container">
-  <header>
-    <h1>Мемометр</h1>
-    <p>Оцени мем по шести критериям · максимум 90</p>
+  <header class="hero">
+    <div class="eyebrow">Частный рейтинг · Est. 2026</div>
+    <h1>Мемо<span>метр</span></h1>
+    <p class="hero-sub">Шесть критериев, ничего лишнего. <b>Максимум — 90 баллов.</b><br>Свежие мемы, честный топ и твоя личная коллекция.</p>
+    <div class="ornament" aria-hidden="true"><i></i><b>◆</b><i></i></div>
+
+    <div class="stats" aria-label="Статистика">
+      <div class="stat"><b id="statMemes">0</b><span>мемов</span></div>
+      <div class="stat"><b id="statVotes">0</b><span>оценок</span></div>
+      <div class="stat"><b id="statAvg">—</b><span>средний балл</span></div>
+    </div>
   </header>
 
-  <div class="tabs" id="tabs">
-    <button class="tab active" data-tab="fresh">Свежие <span class="badge" id="badgeFresh">0</span></button>
-    <button class="tab" data-tab="top">Топ <span class="badge" id="badgeTop">0</span></button>
-    <button class="tab" data-tab="add">Добавить</button>
-    <button class="tab" data-tab="mine">Мои <span class="badge" id="badgeMine">0</span></button>
+  <div class="tabs" role="tablist" aria-label="Разделы" id="tabs">
+    <button class="tab active" role="tab" aria-selected="true" aria-controls="panel-fresh" id="tab-fresh" data-tab="fresh"><span class="tab-num">01</span> Свежие <span class="badge" id="badgeFresh">0</span></button>
+    <button class="tab" role="tab" aria-selected="false" aria-controls="panel-top" id="tab-top" data-tab="top"><span class="tab-num">02</span> Топ <span class="badge" id="badgeTop">0</span></button>
+    <button class="tab" role="tab" aria-selected="false" aria-controls="panel-add" id="tab-add" data-tab="add"><span class="tab-num">03</span> Добавить</button>
+    <button class="tab" role="tab" aria-selected="false" aria-controls="panel-mine" id="tab-mine" data-tab="mine"><span class="tab-num">04</span> Мои <span class="badge" id="badgeMine">0</span></button>
   </div>
 
-  <div class="tab-panel active" id="panel-fresh">
-    <div id="listFresh"></div>
-  </div>
-
-  <div class="tab-panel" id="panel-top">
-    <div id="listTop"></div>
-  </div>
-
-  <div class="tab-panel" id="panel-add">
-    <div class="card">
-      <div class="field">
-        <label>Ссылка на мем</label>
-        <input type="url" id="memUrl" placeholder="https://...">
-      </div>
-
-      <div class="field">
-        <label>Или изображение</label>
-        <label for="memFile" class="file-btn">📎 Выбрать файл</label>
-        <input type="file" id="memFile" accept="image/*">
-        <img id="preview" class="preview" alt="">
-      </div>
-
-      <div class="field">
-        <label>Название мема</label>
-        <input type="text" id="memTitle" placeholder="Коротко: «Кот в наушниках»" maxlength="100">
-        <div class="char-count" id="titleCount">0 / 100</div>
-      </div>
-
-      <div class="field">
-        <label>Рецензия</label>
-        <textarea id="memDesc" placeholder="Почему такая оценка? Что зашло, что нет..." maxlength="1000"></textarea>
-        <div class="char-count" id="descCount">0 / 1000</div>
-      </div>
-
-      <div class="criteria-header">
-        <h2>Твоя оценка</h2>
-        <span>0 – 15 каждый</span>
-      </div>
-
-      <div id="addCriteria"></div>
-
-      <div class="total-box">
-        <div class="total-score" id="addTotal">0<small>/ 90</small></div>
-        <div class="total-rank" id="addRank">—</div>
-      </div>
-
-      <button class="btn" id="saveBtn">Сохранить мем</button>
+  <div class="tab-panel active" role="tabpanel" id="panel-fresh" aria-labelledby="tab-fresh">
+    <div class="section-head"><h2>Свежие мемы</h2><span>обновляется в реальном времени</span></div>
+    <div class="toolbar">
+      <input type="search" id="searchFresh" placeholder="Поиск по названию и рецензии…" aria-label="Поиск по свежим мемам">
+    </div>
+    <div id="listFresh" aria-live="polite"></div>
+    <div class="load-more" id="moreFreshWrap" hidden>
+      <button class="btn secondary" id="moreFresh">Показать ещё</button>
+      <div class="load-more-note" id="moreFreshNote"></div>
     </div>
   </div>
 
-  <div class="tab-panel" id="panel-mine">
-    <div id="listMine"></div>
+  <div class="tab-panel" role="tabpanel" id="panel-top" aria-labelledby="tab-top">
+    <div class="section-head"><h2>Зал славы</h2><span>топ по рейтингу</span></div>
+    <div class="toolbar">
+      <input type="search" id="searchTop" placeholder="Поиск по топу…" aria-label="Поиск по топу">
+      <select id="topSort" aria-label="Сортировка топа">
+        <option value="bayes">По рейтингу (байес)</option>
+        <option value="avg">По среднему баллу</option>
+        <option value="votes">По числу голосов</option>
+        <option value="fresh">Сначала новые</option>
+      </select>
+    </div>
+    <div id="listTop" aria-live="polite"></div>
+    <p class="hint" style="text-align:center;margin-top:6px">Топ считается среди загруженных мемов. Рейтинг учитывает число голосов, чтобы 1 голос на 90 не обгонял проверенные хиты.</p>
   </div>
+
+  <div class="tab-panel" role="tabpanel" id="panel-add" aria-labelledby="tab-add">
+    <div class="card">
+      <div class="form-head">
+        <span class="form-eyebrow">Добавить мем</span>
+        <h2>Новый экспонат</h2>
+        <p>Ссылка или картинка, название, рецензия — и шесть оценок от тебя лично.</p>
+      </div>
+      <form id="addForm" novalidate>
+        <div class="field">
+          <label class="field-label" for="memUrl">Ссылка на мем</label>
+          <input type="url" id="memUrl" placeholder="https://..." inputmode="url" autocomplete="off">
+          <div class="hint">Только https-ссылки. Проверяем протокол автоматически.</div>
+        </div>
+
+        <div class="field">
+          <label class="field-label" for="memFile">Или изображение</label>
+          <label for="memFile" class="file-btn">📎 Выбрать файл</label>
+          <input type="file" id="memFile" accept="image/*">
+          <img id="preview" class="preview" alt="Предпросмотр загружаемого мема">
+          <div class="hint" id="fileHint">JPG/PNG/WebP до 10 МБ. Картинка сожмётся до 1200px и загрузится в хранилище.</div>
+        </div>
+
+        <div class="field">
+          <label class="field-label" for="memTitle">Название мема</label>
+          <input type="text" id="memTitle" placeholder="Коротко: «Кот в наушниках»" maxlength="100" autocomplete="off">
+          <div class="char-count" id="titleCount">0 / 100</div>
+        </div>
+
+        <div class="field">
+          <label class="field-label" for="memDesc">Рецензия</label>
+          <textarea id="memDesc" placeholder="Почему такая оценка? Что зашло, что нет..." maxlength="1000"></textarea>
+          <div class="char-count" id="descCount">0 / 1000</div>
+        </div>
+
+        <div class="criteria-header">
+          <h2>Твоя оценка</h2>
+          <span>0 – 15 каждый</span>
+        </div>
+
+        <div id="addCriteria"></div>
+
+        <div class="total-box">
+          <div class="total-score" id="addTotal" aria-live="polite">0<small>/ 90</small></div>
+          <div class="total-rank" id="addRank">—</div>
+        </div>
+
+        <button class="btn" type="submit" id="saveBtn">Сохранить мем</button>
+      </form>
+    </div>
+  </div>
+
+  <div class="tab-panel" role="tabpanel" id="panel-mine" aria-labelledby="tab-mine">
+    <div class="section-head"><h2>Моя коллекция</h2><span>только твоё</span></div>
+    <div id="listMine" aria-live="polite"></div>
+  </div>
+
+  <footer><span class="foot-orn">◆</span>Memometr · MMXXVI · Честные оценки</footer>
 </div>
 
-<div class="modal-backdrop" id="voteModal">
+<!-- Модалка голосования -->
+<div class="modal-backdrop" id="voteModal" role="dialog" aria-modal="true" aria-labelledby="voteModalTitle">
   <div class="modal">
-    <button class="modal-close" id="voteClose">×</button>
-    <h2>Оценить мем</h2>
-    <div class="modal-sub" id="voteModalTitle"></div>
+    <button class="modal-close" id="voteClose" aria-label="Закрыть">×</button>
+    <h2 id="voteModalTitle">Оценить мем</h2>
+    <div class="modal-sub" id="voteModalSub"></div>
     <div id="voteCriteria"></div>
     <div class="total-box">
-      <div class="total-score" id="voteTotal">0<small>/ 90</small></div>
+      <div class="total-score" id="voteTotal" aria-live="polite">0<small>/ 90</small></div>
       <div class="total-rank" id="voteRank">—</div>
     </div>
     <button class="btn" id="voteSubmit">Отправить оценку</button>
   </div>
 </div>
 
+<!-- Модалка редактирования -->
+<div class="modal-backdrop" id="editModal" role="dialog" aria-modal="true" aria-labelledby="editModalTitle">
+  <div class="modal">
+    <button class="modal-close" id="editClose" aria-label="Закрыть">×</button>
+    <h2 id="editModalTitle">Редактировать мем</h2>
+    <div class="modal-sub">Название, ссылку и рецензию можно поправить в любой момент.</div>
+    <form id="editForm" novalidate>
+      <div class="field">
+        <label class="field-label" for="editTitle">Название</label>
+        <input type="text" id="editTitle" maxlength="100">
+      </div>
+      <div class="field">
+        <label class="field-label" for="editUrl">Ссылка (https)</label>
+        <input type="url" id="editUrl" inputmode="url" autocomplete="off">
+      </div>
+      <div class="field">
+        <label class="field-label" for="editDesc">Рецензия</label>
+        <textarea id="editDesc" maxlength="1000"></textarea>
+      </div>
+      <div class="modal-actions">
+        <button class="btn" type="submit" id="editSave">Сохранить</button>
+        <button class="btn secondary" type="button" id="editCancel">Отмена</button>
+      </div>
+    </form>
+  </div>
+</div>
+
+<!-- Модалка подтверждения -->
+<div class="modal-backdrop" id="confirmModal" role="alertdialog" aria-modal="true" aria-labelledby="confirmTitle" aria-describedby="confirmText">
+  <div class="modal" style="max-width:420px">
+    <h2 id="confirmTitle">Точно удалить?</h2>
+    <div class="modal-sub" id="confirmText">Действие нельзя отменить.</div>
+    <div class="modal-actions">
+      <button class="btn danger" id="confirmYes">Удалить</button>
+      <button class="btn secondary" id="confirmNo">Отмена</button>
+    </div>
+  </div>
+</div>
+
+<div class="toast-wrap" id="toastWrap" aria-live="polite" aria-atomic="true"></div>
+
 <script type="module">
 import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-app.js";
 import {
-  getFirestore, collection, addDoc, deleteDoc, doc, setDoc, getDoc,
-  onSnapshot, query, orderBy, serverTimestamp
+  getFirestore, collection, addDoc, deleteDoc, doc, setDoc, updateDoc,
+  onSnapshot, query, orderBy, limit, serverTimestamp, writeBatch
 } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-firestore.js";
 import {
   getAuth, signInAnonymously, onAuthStateChanged
 } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-auth.js";
+import {
+  getStorage, ref, uploadBytes, getDownloadURL
+} from "https://www.gstatic.com/firebasejs/10.12.0/firebase-storage.js";
 
 const firebaseConfig = {
   apiKey: "AIzaSyCOWy3ZIZpNs61IRVD3QofBANAV-5AOv80",
@@ -422,45 +789,96 @@ const firebaseConfig = {
 const app = initializeApp(firebaseConfig);
 const db = getFirestore(app);
 const auth = getAuth(app);
+const storage = getStorage(app);
 const memesCol = collection(db, "memes");
 
+/* ===== КОНСТАНТЫ ===== */
+const PAGE_SIZE = 20;
+const BAYES_M = 3; // вес "приора" в байесовском рейтинге
+const MAX_IMAGE_DIM = 1200;
+const MAX_IMAGE_MB = 10;
+
 let currentUser = null;
-let allMemes = [];  // [{ id, title, desc, url, image, authorId, createdAt, votes: [{uid, total, scores}], avg, votesCount, myVote }]
+let allMemes = [];
+let memesLoaded = false;
+let pageSize = PAGE_SIZE;
+let hasMore = false;
+let unsubscribeMemes = null;
+const voteUnsubs = new Map();
+let pendingImageBlob = null;
+let pendingImageName = "meme.jpg";
+let voteTargetMemeId = null;
+let editTargetMemeId = null;
+let lastFocused = null;
+let confirmResolve = null;
 
-signInAnonymously(auth).catch(err => {
-  console.error("Auth error:", err);
-  alert("Не удалось войти. Проверь Anonymous в Firebase Auth.");
-});
+/* ===== УТИЛИТЫ ===== */
+function escapeHtml(str) {
+  if (!str) return "";
+  return String(str).replace(/[&<>"']/g, c => ({
+    "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"
+  }[c]));
+}
 
-onAuthStateChanged(auth, (user) => {
-  currentUser = user;
-  renderAll();
-});
+function sanitizeUrl(raw) {
+  if (!raw) return "";
+  const s = String(raw).trim();
+  if (!s) return "";
+  try {
+    const u = new URL(s);
+    if (u.protocol !== "https:" && u.protocol !== "http:") return "";
+    return u.href;
+  } catch { return ""; }
+}
 
-/* ===== ТАБЫ ===== */
-const tabs = document.querySelectorAll(".tab");
-const panels = {
-  fresh: document.getElementById("panel-fresh"),
-  top:   document.getElementById("panel-top"),
-  add:   document.getElementById("panel-add"),
-  mine:  document.getElementById("panel-mine")
-};
-tabs.forEach(t => {
-  t.addEventListener("click", () => {
-    tabs.forEach(x => x.classList.remove("active"));
-    Object.values(panels).forEach(p => p.classList.remove("active"));
-    t.classList.add("active");
-    panels[t.dataset.tab].classList.add("active");
-  });
-});
+function isSafeImageSrc(src) {
+  if (!src) return false;
+  const s = String(src);
+  if (s.startsWith("https://")) return true;
+  if (s.startsWith("data:image/")) return true; // legacy base64
+  return false;
+}
 
-/* ===== КРИТЕРИИ ===== */
+function plural(n) {
+  const mod10 = n % 10;
+  const mod100 = n % 100;
+  if (mod10 === 1 && mod100 !== 11) return "";
+  if (mod10 >= 2 && mod10 <= 4 && (mod100 < 10 || mod100 >= 20)) return "а";
+  return "ов";
+}
+
+function toast(msg, type = "") {
+  const wrap = document.getElementById("toastWrap");
+  const el = document.createElement("div");
+  el.className = "toast " + type;
+  el.textContent = msg;
+  wrap.appendChild(el);
+  setTimeout(() => { el.style.opacity = "0"; el.style.transition = "opacity .3s"; }, 3200);
+  setTimeout(() => el.remove(), 3600);
+}
+
+function showSkeletons(containerId, n = 3) {
+  const box = document.getElementById(containerId);
+  box.innerHTML = Array.from({ length: n }, () => '<div class="skeleton" aria-hidden="true"></div>').join("");
+}
+
+function formatDate(ts) {
+  if (ts?.toDate) {
+    return ts.toDate().toLocaleString("ru-RU", {
+      day: "2-digit", month: "2-digit", year: "2-digit",
+      hour: "2-digit", minute: "2-digit"
+    });
+  }
+  return "";
+}
+
+/* ===== КРИТЕРИИ И РАНГИ ===== */
 const criteria = [
   { key: "Смех",               desc: "Засмеялся ли вообще" },
   { key: "Длина смеха",        desc: "Сколько по времени ржал" },
   { key: "Громкость смеха",    desc: "Насколько громко" },
   { key: "Свежесть",           desc: "Видел раньше или нет" },
-  { key: "Повторяемость",      desc: "Сколько раз ещё рассмешит" },
+  { key: "Актуальность",       desc: "Заходит ли сейчас, не устарел" },
   { key: "Реакция при повторе",desc: "Смешно ли при пересмотре" }
 ];
 const ranks = [
@@ -468,11 +886,33 @@ const ranks = [
   { min: 21, max: 40, label: "Слабенько" },
   { min: 41, max: 60, label: "Норм мем" },
   { min: 61, max: 75, label: "Жиза" },
-  { min: 76, max: 89, label: "В сохранёнки" },
-  { min: 90, max: 90, label: "Мем года" }
+  { min: 76, max: 84, label: "В сохранёнки" },
+  { min: 85, max: 90, label: "Мем года" }
 ];
 function getRank(total) {
   return (ranks.find(r => total >= r.min && total <= r.max) || {}).label || "";
+}
+
+function globalMean() {
+  let sum = 0, count = 0;
+  for (const m of allMemes) {
+    if (m.votesCount) { sum += m.avg * m.votesCount; count += m.votesCount; }
+  }
+  return count ? sum / count : 50;
+}
+
+function bayesianScore(meme) {
+  if (!meme.votesCount) return 0;
+  const c = globalMean();
+  return (meme.votesCount * (meme.avg || 0) + BAYES_M * c) / (meme.votesCount + BAYES_M);
+}
+
+function critAverages(meme) {
+  if (!meme.votesCount) return criteria.map(() => 0);
+  return criteria.map((_, i) => {
+    const vals = meme.votes.map(v => (v.scores && v.scores[i]) || 0);
+    return vals.reduce((a, b) => a + b, 0) / vals.length;
+  });
 }
 
 /* ===== СЛАЙДЕРЫ ===== */
@@ -483,13 +923,14 @@ function buildSliders(container, prefix) {
     div.className = "criterion";
     div.innerHTML = `
       <div class="criterion-top">
-        <div>
-          <div class="criterion-name">${c.key}</div>
-          <div class="criterion-desc">${c.desc}</div>
+        <span class="crit-num">${String(i + 1).padStart(2, "0")}</span>
+        <div class="crit-text">
+          <label class="criterion-name" for="${prefix}crit${i}">${escapeHtml(c.key)}</label>
+          <div class="criterion-desc">${escapeHtml(c.desc)}</div>
         </div>
-        <div class="criterion-val" id="${prefix}val${i}">0</div>
+        <div class="criterion-val" id="${prefix}val${i}" aria-hidden="true">0</div>
       </div>
-      <input type="range" min="0" max="15" value="0" id="${prefix}crit${i}">
+      <input type="range" min="0" max="15" step="1" value="0" id="${prefix}crit${i}" aria-label="${escapeHtml(c.key)} от 0 до 15">
     `;
     container.appendChild(div);
   });
@@ -505,103 +946,242 @@ function readScores(prefix) {
   return criteria.map((_, i) => +document.getElementById(prefix + "crit" + i).value);
 }
 
+function setScores(prefix, scores) {
+  criteria.forEach((_, i) => {
+    document.getElementById(prefix + "crit" + i).value = (scores && scores[i]) || 0;
+  });
+  paintValues(prefix);
+}
+
 function paintValues(prefix) {
   let total = 0;
   criteria.forEach((_, i) => {
     const v = +document.getElementById(prefix + "crit" + i).value;
+    document.getElementById(prefix + "crit" + i).style.setProperty("--p", (v / 15 * 100) + "%");
     document.getElementById(prefix + "val" + i).textContent = v;
     total += v;
   });
   return total;
 }
 
+/* ===== ТАБЫ ===== */
+const tabs = document.querySelectorAll(".tab");
+const panels = {
+  fresh: document.getElementById("panel-fresh"),
+  top:   document.getElementById("panel-top"),
+  add:   document.getElementById("panel-add"),
+  mine:  document.getElementById("panel-mine")
+};
+
+function activateTab(name, focus = false) {
+  tabs.forEach(x => {
+    const active = x.dataset.tab === name;
+    x.classList.toggle("active", active);
+    x.setAttribute("aria-selected", active ? "true" : "false");
+    x.tabIndex = active ? 0 : -1;
+    if (active && focus) x.focus();
+  });
+  Object.entries(panels).forEach(([k, p]) => p.classList.toggle("active", k === name));
+}
+
+tabs.forEach((t, idx) => {
+  t.addEventListener("click", () => activateTab(t.dataset.tab));
+  t.addEventListener("keydown", (e) => {
+    let next = null;
+    if (e.key === "ArrowRight") next = tabs[(idx + 1) % tabs.length];
+    if (e.key === "ArrowLeft") next = tabs[(idx - 1 + tabs.length) % tabs.length];
+    if (next) { e.preventDefault(); activateTab(next.dataset.tab, true); }
+  });
+});
+
+/* ===== МОДАЛКИ (общее) ===== */
+function openModal(id) {
+  lastFocused = document.activeElement;
+  const m = document.getElementById(id);
+  m.classList.add("open");
+  const first = m.querySelector("input, textarea, button:not(.modal-close)");
+  if (first) first.focus();
+}
+function closeModal(id) {
+  document.getElementById(id).classList.remove("open");
+  if (lastFocused && lastFocused.focus) lastFocused.focus();
+}
+document.addEventListener("keydown", (e) => {
+  if (e.key !== "Escape") return;
+  ["voteModal", "editModal", "confirmModal"].forEach(id => {
+    if (document.getElementById(id).classList.contains("open")) closeModal(id);
+  });
+  if (confirmResolve) { confirmResolve(false); confirmResolve = null; }
+});
+["voteModal", "editModal", "confirmModal"].forEach(id => {
+  document.getElementById(id).addEventListener("click", (e) => {
+    if (e.target.id === id) {
+      closeModal(id);
+      if (id === "confirmModal" && confirmResolve) { confirmResolve(false); confirmResolve = null; }
+    }
+  });
+});
+
+function askConfirm(title, text) {
+  document.getElementById("confirmTitle").textContent = title;
+  document.getElementById("confirmText").textContent = text;
+  openModal("confirmModal");
+  return new Promise(res => { confirmResolve = res; });
+}
+document.getElementById("confirmYes").addEventListener("click", () => {
+  closeModal("confirmModal");
+  if (confirmResolve) { confirmResolve(true); confirmResolve = null; }
+});
+document.getElementById("confirmNo").addEventListener("click", () => {
+  closeModal("confirmModal");
+  if (confirmResolve) { confirmResolve(false); confirmResolve = null; }
+});
+
 /* ===== ФОРМА ДОБАВЛЕНИЯ ===== */
 buildSliders(document.getElementById("addCriteria"), "add");
 function updateAddTotal() {
   const total = paintValues("add");
   document.getElementById("addTotal").innerHTML = `${total}<small>/ 90</small>`;
-  document.getElementById("addRank").textContent = getRank(total);
+  document.getElementById("addRank").textContent = getRank(total) || "—";
 }
 wireSliderUpdates("add", updateAddTotal);
 updateAddTotal();
 
-/* ===== МОДАЛКА ===== */
+/* ===== МОДАЛКА ГОЛОСОВАНИЯ ===== */
 buildSliders(document.getElementById("voteCriteria"), "vote");
-let voteTargetMemeId = null;
-
 function updateVoteTotal() {
   const total = paintValues("vote");
   document.getElementById("voteTotal").innerHTML = `${total}<small>/ 90</small>`;
-  document.getElementById("voteRank").textContent = getRank(total);
+  document.getElementById("voteRank").textContent = getRank(total) || "—";
 }
 wireSliderUpdates("vote", updateVoteTotal);
 
 function openVoteModal(memeId) {
   const meme = allMemes.find(m => m.id === memeId);
   if (!meme) return;
-  if (meme.myVote) { alert("Ты уже голосовал за этот мем"); return; }
-
   voteTargetMemeId = memeId;
-  document.getElementById("voteModalTitle").textContent = meme.title || "(без названия)";
-
-  criteria.forEach((_, i) => {
-    document.getElementById("votecrit" + i).value = 0;
-  });
+  document.getElementById("voteModalSub").textContent = meme.title || "(без названия)";
+  document.getElementById("voteSubmit").textContent = meme.myVote ? "Обновить оценку" : "Отправить оценку";
+  setScores("vote", meme.myVote?.scores || [0,0,0,0,0,0]);
   updateVoteTotal();
-
-  document.getElementById("voteModal").classList.add("open");
+  openModal("voteModal");
 }
-
-function closeVoteModal() {
-  document.getElementById("voteModal").classList.remove("open");
-  voteTargetMemeId = null;
-}
-
-document.getElementById("voteClose").addEventListener("click", closeVoteModal);
-document.getElementById("voteModal").addEventListener("click", (e) => {
-  if (e.target.id === "voteModal") closeVoteModal();
-});
+document.getElementById("voteClose").addEventListener("click", () => closeModal("voteModal"));
 
 document.getElementById("voteSubmit").addEventListener("click", async () => {
   if (!voteTargetMemeId || !currentUser) return;
-
   const scores = readScores("vote");
   const total = scores.reduce((a, b) => a + b, 0);
-
   const btn = document.getElementById("voteSubmit");
   btn.disabled = true;
   btn.textContent = "Отправка...";
-
   try {
     await setDoc(doc(db, "memes", voteTargetMemeId, "votes", currentUser.uid), {
-      scores,
-      total,
+      scores, total,
       authorId: currentUser.uid,
       createdAt: serverTimestamp()
-    });
-    closeVoteModal();
-    btn.textContent = "Отправить оценку";
-    btn.disabled = false;
+    }, { merge: true });
+    closeModal("voteModal");
+    toast("Оценка отправлена ✓", "success");
   } catch (e) {
-    alert("Ошибка: " + e.message);
+    toast("Ошибка: " + e.message, "error");
+  } finally {
     btn.textContent = "Отправить оценку";
     btn.disabled = false;
   }
 });
 
-/* ===== ПРЕВЬЮ ===== */
+/* ===== МОДАЛКА РЕДАКТИРОВАНИЯ ===== */
+function openEditModal(memeId) {
+  const meme = allMemes.find(m => m.id === memeId);
+  if (!meme) return;
+  editTargetMemeId = memeId;
+  document.getElementById("editTitle").value = meme.title || "";
+  document.getElementById("editUrl").value = meme.url || "";
+  document.getElementById("editDesc").value = meme.desc || "";
+  openModal("editModal");
+}
+document.getElementById("editClose").addEventListener("click", () => closeModal("editModal"));
+document.getElementById("editCancel").addEventListener("click", () => closeModal("editModal"));
+document.getElementById("editForm").addEventListener("submit", async (e) => {
+  e.preventDefault();
+  if (!editTargetMemeId) return;
+  const title = document.getElementById("editTitle").value.trim();
+  const rawUrl = document.getElementById("editUrl").value.trim();
+  const desc = document.getElementById("editDesc").value.trim();
+  const url = rawUrl ? sanitizeUrl(rawUrl) : "";
+  if (rawUrl && !url) { toast("Ссылка должна быть https://…", "error"); return; }
+  const btn = document.getElementById("editSave");
+  btn.disabled = true; btn.textContent = "Сохранение...";
+  try {
+    await updateDoc(doc(db, "memes", editTargetMemeId), { title, url, desc });
+    closeModal("editModal");
+    toast("Мем обновлён ✓", "success");
+  } catch (err) {
+    toast("Ошибка: " + err.message, "error");
+  } finally {
+    btn.disabled = false; btn.textContent = "Сохранить";
+  }
+});
+
+/* ===== КАРТИНКА: валидация + сжатие ===== */
 const fileInput = document.getElementById("memFile");
 const preview = document.getElementById("preview");
-fileInput.addEventListener("change", e => {
+
+function compressImage(file) {
+  return new Promise((resolve, reject) => {
+    const url = URL.createObjectURL(file);
+    const img = new Image();
+    img.onload = () => {
+      URL.revokeObjectURL(url);
+      const scale = Math.min(1, MAX_IMAGE_DIM / Math.max(img.width, img.height));
+      const w = Math.round(img.width * scale);
+      const h = Math.round(img.height * scale);
+      const canvas = document.createElement("canvas");
+      canvas.width = w; canvas.height = h;
+      const ctx = canvas.getContext("2d");
+      ctx.drawImage(img, 0, 0, w, h);
+      canvas.toBlob(blob => blob ? resolve(blob) : reject(new Error("Не удалось сжать картинку")), "image/jpeg", 0.82);
+    };
+    img.onerror = () => { URL.revokeObjectURL(url); reject(new Error("Не удалось прочитать картинку")); };
+    img.src = url;
+  });
+}
+
+fileInput.addEventListener("change", async (e) => {
   const file = e.target.files[0];
   if (!file) return;
-  const reader = new FileReader();
-  reader.onload = ev => {
-    preview.src = ev.target.result;
+  if (!file.type.startsWith("image/")) { toast("Нужен файл-картинка", "error"); fileInput.value = ""; return; }
+  if (file.size > MAX_IMAGE_MB * 1024 * 1024) { toast(`Файл больше ${MAX_IMAGE_MB} МБ`, "error"); fileInput.value = ""; return; }
+  document.getElementById("fileHint").textContent = "Сжимаем…";
+  try {
+    pendingImageBlob = await compressImage(file);
+    pendingImageName = file.name.replace(/\.[^.]+$/, "") + ".jpg";
+    preview.src = URL.createObjectURL(pendingImageBlob);
     preview.style.display = "block";
-  };
-  reader.readAsDataURL(file);
+    const kb = Math.round(pendingImageBlob.size / 1024);
+    document.getElementById("fileHint").textContent = `Готово: ${kb} КБ после сжатия.`;
+  } catch (err) {
+    toast(err.message, "error");
+    document.getElementById("fileHint").textContent = "JPG/PNG/WebP до 10 МБ.";
+  }
 });
+
+async function uploadImageBlob(blob, name) {
+  const path = `memes/${currentUser.uid}/${Date.now()}-${name.replace(/[^a-zA-Z0-9._-]/g, "_")}`;
+  const r = ref(storage, path);
+  await uploadBytes(r, blob, { contentType: "image/jpeg" });
+  return await getDownloadURL(r);
+}
+
+function blobToDataURL(blob) {
+  return new Promise((resolve, reject) => {
+    const fr = new FileReader();
+    fr.onload = () => resolve(fr.result);
+    fr.onerror = reject;
+    fr.readAsDataURL(blob);
+  });
+}
 
 /* ===== СЧЁТЧИКИ СИМВОЛОВ ===== */
 const memTitleEl = document.getElementById("memTitle");
@@ -614,48 +1194,59 @@ memDescEl.addEventListener("input", () => {
 });
 
 /* ===== СОХРАНЕНИЕ МЕМА ===== */
-document.getElementById("saveBtn").addEventListener("click", async () => {
-  if (!currentUser) { alert("Подожди секунду, идёт вход..."); return; }
+document.getElementById("addForm").addEventListener("submit", async (e) => {
+  e.preventDefault();
+  if (!currentUser) { toast("Подожди секунду, идёт вход...", "error"); return; }
 
-  const scores = readScores("add");
-  const total = scores.reduce((a, b) => a + b, 0);
+  const rawUrl = document.getElementById("memUrl").value.trim();
+  const url = rawUrl ? sanitizeUrl(rawUrl) : "";
+  if (rawUrl && !url) { toast("Ссылка должна начинаться с https://", "error"); return; }
 
-  const meme = {
-    url: document.getElementById("memUrl").value.trim(),
-    image: preview.style.display === "block" ? preview.src : "",
-    title: memTitleEl.value.trim(),
-    desc: memDescEl.value.trim(),
-    authorId: currentUser.uid,
-    createdAt: serverTimestamp()
-  };
-
-  if (!meme.title && !meme.url && !meme.image) {
-    alert("Добавь хотя бы название, ссылку или картинку");
+  const title = memTitleEl.value.trim();
+  const desc = memDescEl.value.trim();
+  if (!title && !url && !pendingImageBlob) {
+    toast("Добавь хотя бы название, ссылку или картинку", "error");
     return;
   }
 
+  const scores = readScores("add");
+  const total = scores.reduce((a, b) => a + b, 0);
   const btn = document.getElementById("saveBtn");
   btn.disabled = true;
   btn.textContent = "Сохранение...";
 
   try {
-    // 1. Создаём мем
-    const ref = await addDoc(memesCol, meme);
-    // 2. Сразу пишем голос автора
-    await setDoc(doc(db, "memes", ref.id, "votes", currentUser.uid), {
+    let image = "";
+    if (pendingImageBlob) {
+      try {
+        image = await uploadImageBlob(pendingImageBlob, pendingImageName);
+      } catch (storageErr) {
+        console.warn("Storage upload failed, fallback to compressed dataURL:", storageErr);
+        if (pendingImageBlob.size > 700 * 1024) {
+          throw new Error("Хранилище недоступно, а картинка слишком большая для Firestore. Попробуй картинку поменьше или включи Storage в Firebase.");
+        }
+        image = await blobToDataURL(pendingImageBlob);
+        toast("Storage недоступен — сохранили уменьшенную копию", "");
+      }
+    }
+
+    const meme = {
+      url, image, title, desc,
+      authorId: currentUser.uid,
+      createdAt: serverTimestamp()
+    };
+    const refDoc = await addDoc(memesCol, meme);
+    await setDoc(doc(db, "memes", refDoc.id, "votes", currentUser.uid), {
       scores, total,
       authorId: currentUser.uid,
       createdAt: serverTimestamp()
     });
     resetForm();
-    btn.textContent = "Сохранено ✓";
-    setTimeout(() => {
-      btn.textContent = "Сохранить мем";
-      btn.disabled = false;
-      document.querySelector('.tab[data-tab="fresh"]').click();
-    }, 800);
-  } catch (e) {
-    alert("Ошибка: " + e.message);
+    toast("Мем сохранён ✓", "success");
+    setTimeout(() => activateTab("fresh"), 600);
+  } catch (err) {
+    toast("Ошибка: " + err.message, "error");
+  } finally {
     btn.textContent = "Сохранить мем";
     btn.disabled = false;
   }
@@ -667,33 +1258,49 @@ function resetForm() {
   memDescEl.value = "";
   document.getElementById("titleCount").textContent = "0 / 100";
   document.getElementById("descCount").textContent = "0 / 1000";
-  document.getElementById("memFile").value = "";
+  fileInput.value = "";
+  pendingImageBlob = null;
   preview.src = "";
   preview.style.display = "none";
-  criteria.forEach((_, i) => document.getElementById("addcrit" + i).value = 0);
+  document.getElementById("fileHint").textContent = "JPG/PNG/WebP до 10 МБ. Картинка сожмётся до 1200px и загрузится в хранилище.";
+  setScores("add", [0,0,0,0,0,0]);
   updateAddTotal();
 }
 
-/* ===== ЖИВОЙ СПИСОК МЕМОВ ===== */
-const memesQuery = query(memesCol, orderBy("createdAt", "desc"));
+/* ===== ПОДПИСКА НА МЕМЫ (с пагинацией) ===== */
+function subscribeMemes() {
+  if (unsubscribeMemes) unsubscribeMemes();
+  const q = query(memesCol, orderBy("createdAt", "desc"), limit(pageSize));
+  unsubscribeMemes = onSnapshot(q, (snapshot) => {
+    const memes = [];
+    snapshot.forEach(d => {
+      const data = d.data();
+      if (data.test === "1" || data.test === 1) return;
+      memes.push({ id: d.id, ...data, votes: [], loaded: false, votesCount: 0, avg: 0, myVote: null });
+    });
+    hasMore = snapshot.size >= pageSize;
+    allMemes = memes;
+    memesLoaded = true;
 
-onSnapshot(memesQuery, (snapshot) => {
-  const memes = [];
-  snapshot.forEach(d => {
-    const data = d.data();
-    if (data.test === "1" || data.test === 1) return;
-    memes.push({ id: d.id, ...data, votes: [], loaded: false });
+    // Синхронизация подписок на голоса: только для видимых мемов
+    const ids = new Set(memes.map(m => m.id));
+    for (const [id, unsub] of voteUnsubs.entries()) {
+      if (!ids.has(id)) { unsub(); voteUnsubs.delete(id); }
+    }
+    memes.forEach(m => {
+      if (!voteUnsubs.has(m.id)) subscribeVotes(m);
+    });
+
+    renderAll();
+  }, (err) => {
+    console.error(err);
+    toast("Не удалось загрузить мемы: " + err.message, "error");
   });
-
-  allMemes = memes;
-  memes.forEach(m => subscribeVotes(m));
-
-  renderAll();
-});
+}
 
 function subscribeVotes(meme) {
   const votesCol = collection(db, "memes", meme.id, "votes");
-  onSnapshot(votesCol, (snap) => {
+  const unsub = onSnapshot(votesCol, (snap) => {
     const votes = [];
     snap.forEach(v => votes.push({ uid: v.id, ...v.data() }));
     meme.votes = votes;
@@ -704,118 +1311,160 @@ function subscribeVotes(meme) {
     meme.myVote = currentUser ? votes.find(v => v.uid === currentUser.uid) : null;
     meme.loaded = true;
     renderAll();
-  });
+  }, (err) => console.error("Votes error:", err));
+  voteUnsubs.set(meme.id, unsub);
 }
 
+document.getElementById("moreFresh").addEventListener("click", () => {
+  pageSize += PAGE_SIZE;
+  subscribeMemes();
+});
+
+/* ===== ПОИСК ===== */
+let searchFresh = "", searchTop = "", topSort = "bayes";
+document.getElementById("searchFresh").addEventListener("input", (e) => { searchFresh = e.target.value.trim().toLowerCase(); renderAll(); });
+document.getElementById("searchTop").addEventListener("input", (e) => { searchTop = e.target.value.trim().toLowerCase(); renderAll(); });
+document.getElementById("topSort").addEventListener("change", (e) => { topSort = e.target.value; renderAll(); });
+
+function matchesSearch(m, q) {
+  if (!q) return true;
+  return (m.title || "").toLowerCase().includes(q) || (m.desc || "").toLowerCase().includes(q);
+}
+
+/* ===== РЕНДЕР ===== */
 function renderAll() {
+  if (!memesLoaded) {
+    ["listFresh", "listTop", "listMine"].forEach(id => showSkeletons(id));
+    return;
+  }
   const mine = allMemes.filter(m => currentUser && m.authorId === currentUser.uid);
+  const fresh = allMemes.filter(m => matchesSearch(m, searchFresh));
+  let top = allMemes.filter(m => matchesSearch(m, searchTop));
+  if (topSort === "bayes") top = [...top].sort((a, b) => bayesianScore(b) - bayesianScore(a) || (b.votesCount||0) - (a.votesCount||0));
+  else if (topSort === "avg") top = [...top].sort((a, b) => (b.avg||0) - (a.avg||0));
+  else if (topSort === "votes") top = [...top].sort((a, b) => (b.votesCount||0) - (a.votesCount||0));
+  else if (topSort === "fresh") top = [...top].sort((a, b) => (b.createdAt?.seconds||0) - (a.createdAt?.seconds||0));
 
-  renderList("listFresh", allMemes, false);
-
-  const top = [...allMemes].sort((a, b) => (b.avg || 0) - (a.avg || 0));
-  renderList("listTop", top, false);
-
+  renderList("listFresh", fresh, false);
+  renderList("listTop", top, false, true);
   renderList("listMine", mine, true);
 
   document.getElementById("badgeFresh").textContent = allMemes.length;
   document.getElementById("badgeTop").textContent = allMemes.length;
   document.getElementById("badgeMine").textContent = mine.length;
+
+  // Статистика
+  const totalVotes = allMemes.reduce((s, m) => s + (m.votesCount || 0), 0);
+  document.getElementById("statMemes").textContent = allMemes.length;
+  document.getElementById("statVotes").textContent = totalVotes;
+  document.getElementById("statAvg").textContent = totalVotes ? globalMean().toFixed(1) : "—";
+
+  // Кнопка "ещё"
+  const wrap = document.getElementById("moreFreshWrap");
+  wrap.hidden = !hasMore;
+  document.getElementById("moreFreshNote").textContent = hasMore ? `Показано ${allMemes.length} · есть ещё` : "";
 }
 
-function renderList(containerId, list, showDelete) {
+function renderList(containerId, list, showDelete, showPlace = false) {
   const box = document.getElementById(containerId);
-
   if (!list.length) {
     box.innerHTML = `
       <div class="empty">
         <div class="empty-icon">${showDelete ? "📝" : "🖼️"}</div>
         ${showDelete ? "Ты ещё ничего не добавил" : "Пока ничего не оценено"}
+        ${showDelete ? '<br><button class="btn" data-goto-add>Добавить первый мем</button>' : ""}
       </div>`;
+    const goto = box.querySelector("[data-goto-add]");
+    if (goto) goto.addEventListener("click", () => activateTab("add"));
     return;
   }
 
   box.innerHTML = "";
-  list.forEach(m => {
+  list.forEach((m, idx) => {
     const div = document.createElement("div");
     div.className = "mem-item";
 
-    const img = m.image ? `<img src="${m.image}" alt="">` : "";
-    const link = m.url ? `<a href="${m.url}" target="_blank" rel="noopener">открыть ↗</a>` : "";
+    const safeImg = isSafeImageSrc(m.image) ? m.image : "";
+    const img = safeImg ? `<img src="${escapeHtml(safeImg)}" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer" onerror="this.style.display='none'">` : "";
+    const safeUrl = sanitizeUrl(m.url);
+    const link = safeUrl ? `<a href="${escapeHtml(safeUrl)}" target="_blank" rel="noopener noreferrer">открыть ↗</a>` : "";
     const title = m.title || "(без названия)";
     const reviewHtml = m.desc ? `<div class="mem-review">${escapeHtml(m.desc)}</div>` : "";
-
-    let dateStr = "";
-    if (m.createdAt?.toDate) {
-      dateStr = m.createdAt.toDate().toLocaleString("ru-RU", {
-        day: "2-digit", month: "2-digit", year: "2-digit",
-        hour: "2-digit", minute: "2-digit"
-      });
-    }
-
+    const dateStr = formatDate(m.createdAt);
     const avg = m.avg || 0;
     const avgLabel = m.votesCount ? avg.toFixed(1) : "—";
     const rank = m.votesCount ? getRank(Math.round(avg)) : "";
     const voted = !!m.myVote;
+    const isMine = currentUser && m.authorId === currentUser.uid;
 
-    // Список голосов
     let votesHtml = "";
     if (m.votesCount) {
-      const rows = m.votes
+      const rows = [...m.votes]
         .sort((a, b) => (b.total || 0) - (a.total || 0))
         .map(v => {
           const isYou = currentUser && v.uid === currentUser.uid;
-          const shortId = "аноним-" + v.uid.slice(0, 4);
+          const shortId = "аноним-" + String(v.uid).slice(0, 4);
           return `<div class="vote-row">
-            <span class="vote-user">${shortId}${isYou ? '<span class="vote-you">это ты</span>' : ""}</span>
-            <span class="vote-score">${v.total}<small>/90</small></span>
+            <span class="vote-user">${escapeHtml(shortId)}${isYou ? '<span class="vote-you">это ты</span>' : ""}</span>
+            <span class="vote-score">${v.total ?? 0}<small>/90</small></span>
           </div>`;
         }).join("");
-      votesHtml = `<div class="votes-list" data-votes-for="${m.id}">${rows}</div>`;
+      const bars = critAverages(m).map((v, i) => `
+        <div class="crit-bar-row">
+          <span>${escapeHtml(criteria[i].key)}</span>
+          <div class="crit-bar-track"><div class="crit-bar-fill" style="width:${Math.round(v / 15 * 100)}%"></div></div>
+          <b>${v.toFixed(1)}</b>
+        </div>`).join("");
+      votesHtml = `<div class="votes-list" data-votes-for="${escapeHtml(m.id)}">${rows}<div class="crit-bars">${bars}</div></div>`;
     } else {
-      votesHtml = `<div class="votes-list" data-votes-for="${m.id}"><div class="votes-empty">Пока нет оценок</div></div>`;
+      votesHtml = `<div class="votes-list" data-votes-for="${escapeHtml(m.id)}"><div class="votes-empty">Пока нет оценок</div></div>`;
     }
 
+    const bayes = m.votesCount ? `<div class="bayes">рейтинг ${bayesianScore(m).toFixed(1)}</div>` : "";
+    const placeHtml = showPlace ? `<div class="mem-place p${idx + 1}" aria-hidden="true">${String(idx + 1).padStart(2, "0")}</div>` : "";
+
     div.innerHTML = `
-      ${img}
+      ${placeHtml}${img}
       <div class="mem-info">
         <div class="mem-title">${escapeHtml(title)}${link}</div>
         ${reviewHtml}
         <div class="mem-actions">
-          <button class="mini-btn ${voted ? "voted" : ""}" data-vote="${m.id}">
-            ${voted ? "✓ Ты оценил" : "Оценить"}
+          <button class="mini-btn ${voted ? "voted" : ""}" data-vote="${escapeHtml(m.id)}">
+            ${voted ? "✓ Твоя оценка" : "Оценить"}
           </button>
-          <button class="mini-btn" data-toggle-votes="${m.id}">
+          <button class="mini-btn" data-toggle-votes="${escapeHtml(m.id)}">
             Оценки (${m.votesCount || 0})
           </button>
+          <button class="mini-btn" data-share="${escapeHtml(m.id)}">Поделиться</button>
+          ${isMine ? `<button class="mini-btn" data-edit="${escapeHtml(m.id)}">Изменить</button>` : ""}
         </div>
         ${votesHtml}
-        <div class="mem-date" style="margin-top:8px">${dateStr}</div>
+        <div class="mem-date" style="margin-top:8px">${escapeHtml(dateStr)}</div>
       </div>
       <div class="mem-score">
         <div class="mem-score-num">${avgLabel}</div>
-        <div class="mem-score-rank">${rank}</div>
-        <div class="mem-score-votes">${m.votesCount || 0} голос${plural(m.votesCount)}</div>
+        <div class="mem-score-rank">${escapeHtml(rank)}</div>
+        <div class="mem-score-votes">${m.votesCount || 0} голос${plural(m.votesCount || 0)}</div>
+        ${bayes}
       </div>
-      ${showDelete ? `<button class="delete-btn" data-del="${m.id}">✕</button>` : ""}
+      ${showDelete ? `<button class="delete-btn" data-del="${escapeHtml(m.id)}" aria-label="Удалить мем">✕</button>` : ""}
     `;
 
-    // обработчики
-    const voteBtn = div.querySelector("[data-vote]");
-    if (voteBtn) {
-      voteBtn.addEventListener("click", () => {
-        if (m.myVote) return;
-        openVoteModal(m.id);
-      });
-    }
-
-    const toggleBtn = div.querySelector("[data-toggle-votes]");
-    if (toggleBtn) {
-      toggleBtn.addEventListener("click", () => {
-        const list = div.querySelector(".votes-list");
-        if (list) list.classList.toggle("open");
-      });
-    }
-
+    div.querySelector("[data-vote]").addEventListener("click", () => openVoteModal(m.id));
+    div.querySelector("[data-toggle-votes]").addEventListener("click", () => {
+      div.querySelector(".votes-list")?.classList.toggle("open");
+    });
+    div.querySelector("[data-share]").addEventListener("click", async () => {
+      const text = `${title} — ${avgLabel}/90 (${getRank(Math.round(avg)) || "без ранга"}) в Мемометре`;
+      try {
+        await navigator.clipboard.writeText(text + (safeUrl ? " " + safeUrl : ""));
+        toast("Скопировано в буфер ✓", "success");
+      } catch {
+        toast(text, "");
+      }
+    });
+    const editBtn = div.querySelector("[data-edit]");
+    if (editBtn) editBtn.addEventListener("click", () => openEditModal(m.id));
     const delBtn = div.querySelector("[data-del]");
     if (delBtn) delBtn.addEventListener("click", () => deleteMeme(m.id));
 
@@ -823,36 +1472,52 @@ function renderList(containerId, list, showDelete) {
   });
 }
 
-function plural(n) {
-  const mod10 = n % 10;
-  const mod100 = n % 100;
-  if (mod10 === 1 && mod100 !== 11) return "";
-  if (mod10 >= 2 && mod10 <= 4 && (mod100 < 10 || mod100 >= 20)) return "а";
-  return "ов";
-}
-
-function escapeHtml(str) {
-  if (!str) return "";
-  return String(str).replace(/[&<>"']/g, c => ({
-    "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"
-  }[c]));
-}
-
+/* ===== УДАЛЕНИЕ (батчем) ===== */
 async function deleteMeme(id) {
-  if (!confirm("Удалить этот мем?")) return;
+  const ok = await askConfirm("Удалить этот мем?", "Вместе с ним удалятся все оценки. Действие нельзя отменить.");
+  if (!ok) return;
   try {
-    // Сначала голоса, потом сам мем
     const meme = allMemes.find(m => m.id === id);
-    if (meme && meme.votes) {
-      for (const v of meme.votes) {
-        try { await deleteDoc(doc(db, "memes", id, "votes", v.uid)); } catch(_) {}
+    const votes = meme?.votes || [];
+    if (votes.length && votes.length <= 400) {
+      const batch = writeBatch(db);
+      votes.forEach(v => batch.delete(doc(db, "memes", id, "votes", v.uid)));
+      batch.delete(doc(db, "memes", id));
+      await batch.commit();
+    } else {
+      for (const v of votes) {
+        try { await deleteDoc(doc(db, "memes", id, "votes", v.uid)); } catch (_) {}
       }
+      await deleteDoc(doc(db, "memes", id));
     }
-    await deleteDoc(doc(db, "memes", id));
+    toast("Мем удалён", "success");
   } catch (e) {
-    alert("Ошибка удаления: " + e.message);
+    toast("Ошибка удаления: " + e.message, "error");
   }
 }
+
+/* ===== СТАРТ ===== */
+showSkeletons("listFresh");
+showSkeletons("listTop");
+showSkeletons("listMine");
+
+signInAnonymously(auth).catch(err => {
+  console.error("Auth error:", err);
+  toast("Не удалось войти. Проверь Anonymous в Firebase Auth.", "error");
+});
+
+onAuthStateChanged(auth, (user) => {
+  currentUser = user;
+  // Переподписка на голоса, чтобы проставить myVote
+  allMemes.forEach(m => {
+    if (m.votes) {
+      m.myVote = currentUser ? m.votes.find(v => v.uid === currentUser.uid) : null;
+    }
+  });
+  renderAll();
+});
+
+subscribeMemes();
 </script>
 </body>
 </html>

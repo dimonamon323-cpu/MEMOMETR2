@@ -1,0 +1,59 @@
+rules_version = '2';
+
+// Мемометр — правила Firestore
+// Модель: memes/{memeId} + memes/{memeId}/votes/{uid}
+// Авторизация: анонимная (Firebase Auth Anonymous)
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    function isSignedIn() {
+      return request.auth != null;
+    }
+    function isOwner(uid) {
+      return request.auth != null && request.auth.uid == uid;
+    }
+    function validVote() {
+      let d = request.resource.data;
+      return d.keys().hasOnly(['scores', 'total', 'authorId', 'createdAt'])
+        && d.scores is list && d.scores.size() == 6
+        && d.scores[0] is number && d.scores[1] is number && d.scores[2] is number
+        && d.scores[3] is number && d.scores[4] is number && d.scores[5] is number
+        && d.total is number && d.total >= 0 && d.total <= 90
+        && d.authorId == request.auth.uid;
+    }
+    function validMemeCreate() {
+      let d = request.resource.data;
+      return d.keys().hasOnly(['url', 'image', 'title', 'desc', 'authorId', 'createdAt'])
+        && d.title is string && d.title.size() <= 100
+        && d.desc is string && d.desc.size() <= 1000
+        && d.url is string && d.url.size() <= 2048
+        // image: новый код шлёт https-ссылку из Storage (<2048),
+        // старый код на GitHub Pages шлёт base64 dataURL — разрешаем до лимита документа Firestore (~1 МБ)
+        && d.image is string && d.image.size() <= 1000000
+        && d.authorId == request.auth.uid;
+    }
+    function validMemeUpdate() {
+      let d = request.resource.data;
+      let old = resource.data;
+      // Разрешаем менять только title/url/desc и только автору
+      return d.diff(old).affectedKeys().hasOnly(['title', 'url', 'desc'])
+        && d.title is string && d.title.size() <= 100
+        && d.desc is string && d.desc.size() <= 1000
+        && d.url is string && d.url.size() <= 2048;
+    }
+
+    match /memes/{memeId} {
+      allow read: if isSignedIn();
+      allow create: if isSignedIn() && validMemeCreate();
+      allow update: if isSignedIn() && isOwner(resource.data.authorId) && validMemeUpdate();
+      allow delete: if isSignedIn() && isOwner(resource.data.authorId);
+
+      match /votes/{voteId} {
+        allow read: if isSignedIn();
+        // Голос можно создать/обновить только за себя, id документа = uid
+        allow create, update: if isSignedIn() && voteId == request.auth.uid && validVote();
+        allow delete: if isSignedIn() && voteId == request.auth.uid;
+      }
+    }
+  }
+}
